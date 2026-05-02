@@ -1,0 +1,14 @@
+const errorHandler = (handler)=>{
+    return async (req,res,next)=>{
+        try{
+            await handler(req,res,next);
+
+                
+        }catch(error){
+                res.status(500).json({
+                    messege:error.messege,
+                });
+        }
+    };
+};
+export default errorHandler;
